@@ -1,0 +1,36 @@
+.customer-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.customer-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.customer-add {
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.customer-add:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.customer-status {
+  color: var(--text);
+}
+
+.customer-error {
+  color: #d92d20;
+  font-size: 14px;
+}

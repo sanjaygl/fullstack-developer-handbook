@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Asha Patel",
+    "email": "asha.patel@example.com",
+    "department": "Engineering",
+    "role": "Senior Developer"
+  },
+  {
+    "id": 2,
+    "name": "Liam Chen",
+    "email": "liam.chen@example.com",
+    "department": "Design",
+    "role": "UX Designer"
+  },
+  {
+    "id": 3,
+    "name": "Maria Lopez",
+    "email": "maria.lopez@example.com",
+    "department": "Operations",
+    "role": "Project Manager"
+  },
+  {
+    "id": 4,
+    "name": "Samuel Okafor",
+    "email": "samuel.okafor@example.com",
+    "department": "Engineering",
+    "role": "QA Engineer"
+  },
+  {
+    "id": 5,
+    "name": "Hannah Berg",
+    "email": "hannah.berg@example.com",
+    "department": "Finance",
+    "role": "Analyst"
+  }
+]

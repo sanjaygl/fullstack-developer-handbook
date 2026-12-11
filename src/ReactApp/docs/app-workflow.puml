@@ -1,0 +1,139 @@
+@startuml Demo App - whole application workflow
+title Demo App: whole application workflow
+autonumber
+
+actor User
+participant "main.tsx\n(store + router)" as Main
+participant "Redux store\n(store/index.ts)" as Store
+participant "AppContainer" as AppC
+participant "App\n(login or shell)" as App
+participant "FrameContainer" as FrameC
+participant "Frame\n(SideNav, Header, Footer)" as Frame
+participant "RouteSwitch\n(FrameContainer)" as Routes
+participant "DashboardContainer" as DashC
+participant "ChartContainer" as ChartC
+participant "chartService\n(middleware)" as ChartSvc
+participant "EmployeeContainer" as EmpC
+participant "employeeApi\n(RTK Query)" as EmpApi
+participant "employeeService\n(mock backend)" as EmpSvc
+participant "sessionStorage" as Session
+
+== 1. Start the app ==
+User -> Main : opens /
+Main -> Session : loadAuth()
+Session --> Main : user (AuthUser or null)
+Main -> Store : createAppStore({ app: { user } })
+Main -> AppC : render inside Provider and BrowserRouter
+
+== 2. Log in (or stay logged in) ==
+AppC -> App : isAuthenticated = (user !== null)
+alt not logged in
+  App -> User : shows "Log in (placeholder)"
+  User -> App : clicks Log in
+  App -> AppC : onLogin()
+  AppC -> Session : saveAuth({ name: "Demo user" })
+  AppC -> Store : setUser({ name: "Demo user" })
+end
+Store -> AppC : user is set
+AppC -> AppC : start 15-minute inactivity timer (restarted by mousemove and keydown)
+AppC -> FrameC : render the frame
+
+== 3. Frame and navigation ==
+FrameC -> Frame : isSideNavOpen, onToggleSideNav, onLogout
+Frame -> User : side nav (Dashboard, Chart, Employees), header, footer
+User -> Frame : clicks the menu toggle
+Frame -> FrameC : onToggleSideNav()
+FrameC -> Store : toggleSideNav()
+Store -> Frame : isSideNavOpen changes (rail or full nav)
+
+== 4. Dashboard (route /) ==
+User -> Routes : opens /
+Routes -> DashC : render
+DashC -> Store : useSelector(selectChartTotal)
+Store --> DashC : total
+DashC -> User : dashboard with the chart total
+User -> DashC : clicks Refresh
+DashC -> Store : dispatch(loadChartData(false))
+note over Store, ChartSvc
+  Same chart flow as the Chart page (step 5).
+end note
+
+== 5. Chart (route /chart) ==
+User -> Routes : opens /chart
+Routes -> ChartC : render
+ChartC -> User : shows the chart and the Load buttons
+User -> ChartC : clicks "Load data"
+ChartC -> Store : dispatch(loadChartData(shouldFail))
+Store -> ChartSvc : intercepts loadChartData
+alt already loading
+  ChartSvc -> ChartSvc : ignore the click
+else not loading
+  ChartSvc -> Store : loadChartStart()  (isLoading = true)
+  ChartSvc -> ChartSvc : wait 800 ms, then load /data/chart.json
+  alt success
+    ChartSvc -> Store : loadChartSuccess(data)
+  else failure ("Load with error" or fetch error)
+    ChartSvc -> Store : loadChartFailure(message)
+  end
+end
+Store -> ChartC : chart state (data, bars, total, error)
+ChartC -> User : total, bar chart, or error message
+
+== 6. Employees (route /employees): read ==
+User -> Routes : opens /employees
+Routes -> EmpC : render
+EmpC -> EmpApi : useGetEmployeesQuery()
+EmpApi -> EmpSvc : fetchEmployees()
+EmpSvc -> EmpSvc : load /data/employees.json once, then use the in-memory list
+EmpSvc --> EmpApi : employees
+EmpApi -> Store : cache under state.employeeApi
+EmpApi --> EmpC : data, isLoading, isError
+EmpC -> User : table (DataTable) with Edit and Delete per row
+
+== 7. Employees: add ==
+User -> EmpC : clicks "Add employee"
+EmpC -> User : side panel with an empty form (local state)
+User -> EmpC : submits valid values
+EmpC -> EmpApi : createEmployee(values)
+EmpApi -> EmpSvc : addEmployee(input)
+EmpSvc --> EmpApi : new employee
+EmpApi -> EmpApi : invalidates the 'Employee' tag
+EmpApi -> EmpSvc : refetch fetchEmployees()
+EmpC -> User : panel closes, table shows the new row
+
+== 8. Employees: edit ==
+User -> EmpC : clicks Edit on a row
+EmpC -> User : side panel with the employee's values
+User -> EmpC : saves changes
+EmpC -> EmpApi : updateEmployee({ ...values, id })
+EmpApi -> EmpSvc : editEmployee(employee)
+EmpApi -> EmpApi : invalidates 'Employee', list refetches
+EmpC -> User : panel closes, table shows the change
+
+== 9. Employees: delete ==
+User -> EmpC : clicks Delete on a row
+EmpC -> User : delete confirmation in the side panel
+alt user confirms
+  User -> EmpC : clicks Delete
+  EmpC -> EmpApi : deleteEmployee(id)
+  EmpApi -> EmpSvc : removeEmployee(id)
+  EmpApi -> EmpApi : invalidates 'Employee', list refetches
+  EmpC -> User : panel closes, row removed
+else user cancels
+  User -> EmpC : clicks Cancel or Escape
+  EmpC -> User : panel closes, nothing changes
+end
+
+== 10. Log out ==
+User -> Frame : opens the profile menu, clicks Log out
+Frame -> FrameC : onLogout()
+FrameC -> AppC : onLogout (passed down)
+AppC -> Session : saveAuth(null)
+AppC -> Store : setUser(null)
+Store -> AppC : user = null
+AppC -> App : render the login placeholder again
+note over AppC
+  Also runs when the inactivity timer fires
+  after 15 minutes with no mouse or keyboard activity.
+end note
+@enduml

@@ -1,0 +1,26 @@
+<div class="dashboard" [attr.aria-busy]="isRefreshing()">
+  <h2>Dashboard</h2>
+  <p>Welcome to Demo App.</p>
+
+  <button
+    type="button"
+    class="dashboard-refresh"
+    [disabled]="isRefreshing()"
+    (click)="refresh.emit()"
+  >
+    {{ isRefreshing() ? 'Refreshing...' : 'Refresh' }}
+  </button>
+
+  @if (chartError(); as message) {
+    <p class="dashboard-error" role="alert">Chart refresh failed: {{ message }}</p>
+  }
+
+  <div class="dashboard-cards">
+    <app-status-card title="Chart">
+      <p>Total: {{ chartTotal() }}</p>
+    </app-status-card>
+    <app-status-card title="Status">
+      <p>Placeholder content.</p>
+    </app-status-card>
+  </div>
+</div>

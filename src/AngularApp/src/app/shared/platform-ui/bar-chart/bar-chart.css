@@ -1,0 +1,53 @@
+.bar-chart {
+  margin: 0;
+  width: 100%;
+}
+
+.bar-chart figcaption {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-h);
+  margin-bottom: 8px;
+}
+
+.bar-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bar-chart-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.bar-chart-bar {
+  fill: var(--accent);
+}
+
+.bar-chart-bar:hover {
+  opacity: 0.8;
+}
+
+.bar-chart-tick,
+.bar-chart-label {
+  fill: var(--text);
+  font-size: 12px;
+  font-family: var(--sans);
+}
+
+.bar-chart-empty {
+  color: var(--text);
+}
+
+.bar-chart-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

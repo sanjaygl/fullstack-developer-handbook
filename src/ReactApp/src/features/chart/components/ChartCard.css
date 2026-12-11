@@ -1,0 +1,49 @@
+.chart-card {
+  max-width: 720px;
+}
+
+.chart-status {
+  margin-top: 8px;
+  color: var(--text);
+}
+
+.chart-error {
+  margin-top: 8px;
+  color: #d92d20;
+}
+
+.chart-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.chart-button {
+  font-size: 15px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.chart-button-secondary {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.chart-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.chart-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chart-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

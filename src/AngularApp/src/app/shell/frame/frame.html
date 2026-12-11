@@ -1,0 +1,13 @@
+<div class="frame">
+  <app-side-nav [isOpen]="layout.isSideNavOpen()" (toggleRequested)="layout.toggleSideNav()" />
+
+  <div class="frame-main">
+    <app-header (logout)="session.logout()" />
+
+    <div class="frame-content">
+      <router-outlet />
+    </div>
+
+    <app-footer />
+  </div>
+</div>

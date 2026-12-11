@@ -1,0 +1,36 @@
+<form class="customer-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label>
+    Name
+    <input
+      formControlName="name"
+      autocomplete="organization"
+      [attr.aria-describedby]="message() ? 'customer-form-error' : null"
+    />
+  </label>
+  <label>
+    Email
+    <input
+      formControlName="email"
+      type="email"
+      autocomplete="email"
+      [attr.aria-describedby]="message() ? 'customer-form-error' : null"
+    />
+  </label>
+  <label>
+    City
+    <input formControlName="city" />
+  </label>
+  <label>
+    Segment
+    <input formControlName="segment" />
+  </label>
+
+  @if (message(); as text) {
+    <p id="customer-form-error" role="alert" class="customer-error">{{ text }}</p>
+  }
+
+  <div class="customer-form-actions">
+    <button type="submit" [disabled]="isSaving()">{{ submitLabel() }}</button>
+    <button type="button" [disabled]="isSaving()" (click)="cancelled.emit()">Cancel</button>
+  </div>
+</form>

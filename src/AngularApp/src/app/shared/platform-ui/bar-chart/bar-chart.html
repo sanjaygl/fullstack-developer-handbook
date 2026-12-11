@@ -1,0 +1,67 @@
+@switch (model().status) {
+  @case ('empty') {
+    <p class="bar-chart-empty">No data to chart.</p>
+  }
+  @case ('invalid') {
+    <p class="bar-chart-empty" role="alert">Chart values must be finite numbers.</p>
+  }
+  @case ('chart') {
+    <figure class="bar-chart">
+      @if (title()) {
+        <figcaption>{{ title() }}</figcaption>
+      }
+      <svg
+        [attr.viewBox]="viewBox"
+        role="img"
+        [attr.aria-label]="title() ?? 'Bar chart'"
+        [attr.aria-describedby]="dataId"
+      >
+        @for (tick of model().ticks; track $index) {
+          <line
+            [attr.x1]="plot.gridStart"
+            [attr.x2]="plot.gridEnd"
+            [attr.y1]="tick.y"
+            [attr.y2]="tick.y"
+            class="bar-chart-grid"
+          />
+          <text
+            [attr.x]="plot.tickX"
+            [attr.y]="tick.y + 4"
+            text-anchor="end"
+            class="bar-chart-tick"
+          >
+            {{ tick.text }}
+          </text>
+        }
+
+        @for (bar of model().bars; track bar.key) {
+          <rect
+            [attr.x]="bar.x"
+            [attr.y]="bar.y"
+            [attr.width]="bar.width"
+            [attr.height]="bar.height"
+            rx="4"
+            class="bar-chart-bar"
+          >
+            <title>{{ bar.label }}: {{ bar.value }}</title>
+          </rect>
+          @if (bar.showLabel) {
+            <text
+              [attr.x]="bar.labelX"
+              [attr.y]="plot.labelY"
+              text-anchor="middle"
+              class="bar-chart-label"
+            >
+              {{ bar.label }}
+            </text>
+          }
+        }
+      </svg>
+      <ul [attr.id]="dataId" class="bar-chart-sr-only">
+        @for (bar of model().bars; track bar.key) {
+          <li>{{ bar.label }}: {{ bar.value }}</li>
+        }
+      </ul>
+    </figure>
+  }
+}

@@ -26,7 +26,7 @@
     <File Path="docs/solid-principles/solid-design-principles-introduction.md" />
   </Folder>
   <Folder Name="/src/">
-    <File Path="src/README.md" />
+    <File Path="README.md" />
     <Project Path="src/AccessModifiers/AccessModifiers.csproj" />
     <Project Path="src/API/API.csproj" Id="00aeb4db-1337-417b-8804-2a4fbdb49bf9" />
     <Project Path="src/BackgroundWorkerService/BackgroundWorkerService.csproj" Id="0818779a-3282-484c-b408-05f461845bd5" />

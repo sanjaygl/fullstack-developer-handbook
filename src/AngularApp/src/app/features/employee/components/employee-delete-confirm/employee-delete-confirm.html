@@ -1,0 +1,22 @@
+<div class="employee-delete">
+  <p>
+    Delete <strong>{{ employee().name }}</strong
+    >? This cannot be undone.
+  </p>
+
+  @if (error(); as text) {
+    <p role="alert" class="employee-delete-error">{{ text }}</p>
+  }
+
+  <div class="employee-delete-actions">
+    <button
+      type="button"
+      class="employee-delete-confirm"
+      [disabled]="isDeleting()"
+      (click)="confirm.emit()"
+    >
+      {{ isDeleting() ? 'Deleting...' : 'Delete' }}
+    </button>
+    <button type="button" [disabled]="isDeleting()" (click)="cancelled.emit()">Cancel</button>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+.employee-delete {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--text-h);
+}
+
+.employee-delete-error {
+  color: #d92d20;
+  font-size: 14px;
+  margin: 0;
+}
+
+.employee-delete-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.employee-delete-actions button {
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--social-bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.employee-delete-actions .employee-delete-confirm {
+  background: #d92d20;
+  border-color: #d92d20;
+  color: #fff;
+}

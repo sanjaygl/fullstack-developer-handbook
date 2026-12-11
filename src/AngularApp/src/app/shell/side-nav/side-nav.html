@@ -1,0 +1,86 @@
+<nav class="frame-sidenav" [class.is-collapsed]="!isOpen()" aria-label="Main navigation">
+  <div class="frame-brand">
+    <span class="frame-brand-mark">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="3" y="12" width="4" height="9" rx="1" />
+        <rect x="10" y="7" width="4" height="14" rx="1" />
+        <rect x="17" y="3" width="4" height="18" rx="1" />
+      </svg>
+    </span>
+    <span class="frame-brand-text">Demo App</span>
+    <button
+      type="button"
+      class="frame-toggle"
+      (click)="toggleRequested.emit()"
+      aria-label="Toggle navigation"
+      [attr.aria-expanded]="isOpen()"
+    >
+      ☰
+    </button>
+  </div>
+
+  <ul>
+    <li>
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        [attr.title]="isOpen() ? null : 'Dashboard'"
+        [attr.aria-label]="isOpen() ? null : 'Dashboard'"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="7" height="9" rx="1.5" />
+          <rect x="14" y="3" width="7" height="5" rx="1.5" />
+          <rect x="14" y="12" width="7" height="9" rx="1.5" />
+          <rect x="3" y="16" width="7" height="5" rx="1.5" />
+        </svg>
+        <span class="frame-sidenav-label">Dashboard</span>
+      </a>
+    </li>
+    <li>
+      <a
+        [routerLink]="['/', routes.Chart]"
+        routerLinkActive="active"
+        [attr.title]="isOpen() ? null : 'Chart'"
+        [attr.aria-label]="isOpen() ? null : 'Chart'"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <line x1="6" y1="20" x2="6" y2="11" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="18" y1="20" x2="18" y2="14" />
+        </svg>
+        <span class="frame-sidenav-label">Chart</span>
+      </a>
+    </li>
+    <li>
+      <a
+        [routerLink]="['/', routes.Employees]"
+        routerLinkActive="active"
+        [attr.title]="isOpen() ? null : 'Employees'"
+        [attr.aria-label]="isOpen() ? null : 'Employees'"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="9" cy="8" r="3" />
+          <path d="M3 20c0-3 2.7-5 6-5s6 2 6 5" />
+          <circle cx="17" cy="9" r="2.5" />
+          <path d="M16 14.5c2.5 0 5 1.5 5 4.5" />
+        </svg>
+        <span class="frame-sidenav-label">Employees</span>
+      </a>
+    </li>
+    <li>
+      <a
+        [routerLink]="['/', routes.Customers]"
+        routerLinkActive="active"
+        [attr.title]="isOpen() ? null : 'Customers'"
+        [attr.aria-label]="isOpen() ? null : 'Customers'"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+        <span class="frame-sidenav-label">Customers</span>
+      </a>
+    </li>
+  </ul>
+</nav>
