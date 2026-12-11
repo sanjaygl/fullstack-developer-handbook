@@ -1,0 +1,37 @@
+<Solution>
+  <Folder Name="/docs/">
+    <File Path="docs/angular-interview-questions-guide.md" />
+    <File Path="docs/copilot-interview-questions-guide.md" />
+    <File Path="docs/c-sharp-50-senior-interview-questions.md" />
+    <File Path="docs/CSharp/c-sharp-boxing-unboxing-stack-heap-guide.md" />
+    <File Path="docs/CSharp/c-sharp-collections-complete-guide.md" />
+    <File Path="docs/CSharp/c-sharp-extension-methods-guide.md" />
+    <File Path="docs/CSharp/c-sharp-interface-vs-abstract-class-guide.md" />
+    <File Path="docs/CSharp/ref-vs-out-interview.md" />
+    <File Path="docs/sql-interview-questions-guide.md" />
+  </Folder>
+  <Folder Name="/docs/clean-architecture/">
+    <File Path="docs/clean-architecture/implementing-clean-architecture-aspnet-core.md" />
+  </Folder>
+  <Folder Name="/docs/design-patterns/">
+    <File Path="docs/design-patterns/c-sharp-design-patterns-complete-guide.md" />
+    <File Path="docs/design-patterns/index.md" />
+  </Folder>
+  <Folder Name="/docs/solid-principles/">
+    <File Path="docs/solid-principles/dependency-inversion-principle.md" />
+    <File Path="docs/solid-principles/interface-segregation-principle.md" />
+    <File Path="docs/solid-principles/liskov-substitution-principle.md" />
+    <File Path="docs/solid-principles/open-closed-principle.md" />
+    <File Path="docs/solid-principles/single-responsibility-principle.md" />
+    <File Path="docs/solid-principles/solid-design-principles-introduction.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <File Path="src/README.md" />
+    <Project Path="src/AccessModifiers/AccessModifiers.csproj" />
+    <Project Path="src/API/API.csproj" Id="00aeb4db-1337-417b-8804-2a4fbdb49bf9" />
+    <Project Path="src/BackgroundWorkerService/BackgroundWorkerService.csproj" Id="0818779a-3282-484c-b408-05f461845bd5" />
+    <Project Path="src/CodingProblem/CodingProblem.csproj" />
+    <Project Path="src/OOP-Csharp-Concepts/OOP-CSharp-Concepts.csproj" Id="bd771965-ffdd-4003-989c-ee0b98597b93" />
+    <Project Path="src/ThreadingPractice/ThreadingPractice.csproj" Id="77b7a52a-62cb-4eda-92c9-4ad2df8d3451" />
+  </Folder>
+</Solution>
