@@ -1,0 +1,5 @@
+packages:
+  - "packages/*"
+minimumReleaseAgeExclude:
+  - "@reduxjs/toolkit@2.16.0"
+  - immer@11.2.14

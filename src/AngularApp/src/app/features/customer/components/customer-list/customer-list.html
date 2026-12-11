@@ -1,0 +1,32 @@
+<app-data-table [rows]="customers()" [getRowKey]="rowKey" emptyMessage="No customers yet.">
+  <ng-template appDataTableColumn="name" header="Name" let-customer>{{
+    customer.name
+  }}</ng-template>
+  <ng-template appDataTableColumn="email" header="Email" let-customer>{{
+    customer.email
+  }}</ng-template>
+  <ng-template appDataTableColumn="city" header="City" let-customer>{{
+    customer.city
+  }}</ng-template>
+  <ng-template appDataTableColumn="segment" header="Segment" let-customer>
+    {{ customer.segment }}
+  </ng-template>
+  <ng-template appDataTableColumn="actions" header="Actions" let-customer>
+    <div class="customer-actions">
+      <button
+        type="button"
+        [attr.aria-label]="'Edit ' + customer.name"
+        (click)="edit.emit(customer)"
+      >
+        Edit
+      </button>
+      <button
+        type="button"
+        [attr.aria-label]="'Delete ' + customer.name"
+        (click)="remove.emit(customer)"
+      >
+        Delete
+      </button>
+    </div>
+  </ng-template>
+</app-data-table>

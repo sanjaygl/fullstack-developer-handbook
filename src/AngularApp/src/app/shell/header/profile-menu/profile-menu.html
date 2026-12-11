@@ -1,0 +1,25 @@
+<div class="profile-menu">
+  <button
+    type="button"
+    class="profile-menu-button"
+    aria-label="Profile menu"
+    aria-haspopup="menu"
+    [attr.aria-expanded]="isOpen()"
+    title="Profile"
+    (click)="toggle()"
+    (keydown.escape)="close()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
+    </svg>
+  </button>
+
+  @if (isOpen()) {
+    <div class="profile-menu-popover" role="menu">
+      <button type="button" role="menuitem" class="profile-menu-item" (click)="onLogout()">
+        Log out
+      </button>
+    </div>
+  }
+</div>

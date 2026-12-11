@@ -1,0 +1,50 @@
+<section class="customer-page">
+  <div class="customer-page-header">
+    <h2>Customers</h2>
+    <button type="button" class="customer-add" (click)="add.emit()">Add customer</button>
+  </div>
+
+  @if (loadError(); as text) {
+    <p role="alert" class="customer-error">{{ text }}</p>
+  }
+
+  @if (isLoading()) {
+    <p class="customer-status" role="status">Loading...</p>
+  } @else {
+    <app-customer-list
+      [customers]="customers()"
+      (edit)="edit.emit($event)"
+      (remove)="remove.emit($event)"
+    />
+  }
+
+  <!-- @let gives the template a local copy, so the @if checks below narrow the panel union. -->
+  @let current = panel();
+
+  @if (current.type === 'form') {
+    <app-side-panel
+      [title]="current.customer ? 'Edit customer' : 'Add customer'"
+      (dismissed)="closePanel.emit()"
+    >
+      <app-customer-form
+        [customer]="current.customer"
+        [error]="panelError()"
+        [isSaving]="isSaving()"
+        (submitValues)="save.emit($event)"
+        (cancelled)="closePanel.emit()"
+      />
+    </app-side-panel>
+  }
+
+  @if (current.type === 'delete') {
+    <app-side-panel title="Delete customer" (dismissed)="closePanel.emit()">
+      <app-customer-delete-confirm
+        [customer]="current.customer"
+        [error]="panelError()"
+        [isDeleting]="isDeleting()"
+        (confirm)="confirmDelete.emit()"
+        (cancelled)="closePanel.emit()"
+      />
+    </app-side-panel>
+  }
+</section>

@@ -1,0 +1,33 @@
+<div class="chart-card">
+  <h2>{{ title() }}</h2>
+
+  @if (isLoading()) {
+    <p class="chart-status">Loading...</p>
+  } @else {
+    <p class="chart-status">Total: {{ total() }}</p>
+    <app-bar-chart [data]="bars()" title="Count by day" />
+  }
+
+  @if (error(); as message) {
+    <p role="alert" class="chart-error">Error: {{ message }}</p>
+  }
+
+  <div class="chart-actions">
+    <button
+      type="button"
+      class="chart-button"
+      [disabled]="isLoading()"
+      (click)="loadRequested.emit(false)"
+    >
+      Load data
+    </button>
+    <button
+      type="button"
+      class="chart-button chart-button-secondary"
+      [disabled]="isLoading()"
+      (click)="loadRequested.emit(true)"
+    >
+      Load with error
+    </button>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+.employee-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.employee-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.employee-form input {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--social-bg);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 15px;
+}
+
+.employee-form input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.employee-form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.employee-form-actions button {
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.employee-form-actions button[type='button'] {
+  background: var(--social-bg);
+  color: var(--text-h);
+  border-color: var(--border);
+}
+
+.employee-form-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.employee-error {
+  color: #d92d20;
+  font-size: 14px;
+  margin: 0;
+}

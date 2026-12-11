@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Northwind Traders",
+    "email": "orders@northwind.example.com",
+    "city": "London",
+    "segment": "Enterprise"
+  },
+  {
+    "id": 2,
+    "name": "Contoso Ltd",
+    "email": "contact@contoso.example.com",
+    "city": "Manchester",
+    "segment": "Mid-market"
+  },
+  {
+    "id": 3,
+    "name": "Fabrikam Inc",
+    "email": "hello@fabrikam.example.com",
+    "city": "Leeds",
+    "segment": "Small business"
+  }
+]

@@ -1,0 +1,32 @@
+<app-data-table [rows]="employees()" [getRowKey]="rowKey" emptyMessage="No employees yet.">
+  <ng-template appDataTableColumn="name" header="Name" let-employee>{{
+    employee.name
+  }}</ng-template>
+  <ng-template appDataTableColumn="email" header="Email" let-employee>{{
+    employee.email
+  }}</ng-template>
+  <ng-template appDataTableColumn="department" header="Department" let-employee>
+    {{ employee.department }}
+  </ng-template>
+  <ng-template appDataTableColumn="role" header="Role" let-employee>{{
+    employee.role
+  }}</ng-template>
+  <ng-template appDataTableColumn="actions" header="Actions" let-employee>
+    <div class="employee-actions">
+      <button
+        type="button"
+        [attr.aria-label]="'Edit ' + employee.name"
+        (click)="edit.emit(employee)"
+      >
+        Edit
+      </button>
+      <button
+        type="button"
+        [attr.aria-label]="'Delete ' + employee.name"
+        (click)="remove.emit(employee)"
+      >
+        Delete
+      </button>
+    </div>
+  </ng-template>
+</app-data-table>

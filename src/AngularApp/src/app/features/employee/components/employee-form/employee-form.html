@@ -1,0 +1,36 @@
+<form class="employee-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label>
+    Name
+    <input
+      formControlName="name"
+      autocomplete="name"
+      [attr.aria-describedby]="message() ? 'employee-form-error' : null"
+    />
+  </label>
+  <label>
+    Email
+    <input
+      formControlName="email"
+      type="email"
+      autocomplete="email"
+      [attr.aria-describedby]="message() ? 'employee-form-error' : null"
+    />
+  </label>
+  <label>
+    Department
+    <input formControlName="department" />
+  </label>
+  <label>
+    Role
+    <input formControlName="role" />
+  </label>
+
+  @if (message(); as text) {
+    <p id="employee-form-error" role="alert" class="employee-error">{{ text }}</p>
+  }
+
+  <div class="employee-form-actions">
+    <button type="submit" [disabled]="isSaving()">{{ submitLabel() }}</button>
+    <button type="button" [disabled]="isSaving()" (click)="cancelled.emit()">Cancel</button>
+  </div>
+</form>

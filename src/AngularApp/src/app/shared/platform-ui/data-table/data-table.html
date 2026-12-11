@@ -1,0 +1,29 @@
+@if (rows().length === 0) {
+  <p class="data-table-empty">{{ emptyMessage() }}</p>
+} @else {
+  <div class="data-table">
+    <table>
+      <thead>
+        <tr>
+          @for (column of columns(); track column.key()) {
+            <th scope="col">{{ column.header() }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track getRowKey()(row)) {
+          <tr>
+            @for (column of columns(); track column.key()) {
+              <td [attr.data-label]="column.header()">
+                <ng-container
+                  [ngTemplateOutlet]="column.template"
+                  [ngTemplateOutletContext]="{ $implicit: row }"
+                />
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

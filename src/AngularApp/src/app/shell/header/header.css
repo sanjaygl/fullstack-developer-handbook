@@ -1,0 +1,47 @@
+/* Sticks to the top of the main column while the content scrolls. */
+.frame-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.frame-search {
+  position: relative;
+  flex: 0 1 360px;
+  display: flex;
+  align-items: center;
+}
+
+.frame-search svg {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.frame-search input {
+  width: 100%;
+  padding: 8px 12px 8px 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--social-bg);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 15px;
+}
+
+.frame-search input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

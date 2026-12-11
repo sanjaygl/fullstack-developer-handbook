@@ -1,0 +1,17 @@
+.status-card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--social-bg);
+}
+
+.status-card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: var(--text-h);
+}
+
+.status-card p {
+  color: var(--text);
+  font-size: 15px;
+}

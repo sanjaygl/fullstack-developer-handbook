@@ -1,0 +1,155 @@
+/* Sidebar: 240px expanded, 64px icon rail collapsed. Stretches the full height. */
+/* The host is a flex item of the frame row; making it flex lets the <nav> stretch to its height. */
+:host {
+  display: flex;
+  min-height: 0;
+}
+
+.frame-sidenav {
+  width: 240px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 8px;
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+  transition: width 200ms ease;
+}
+
+.frame-sidenav.is-collapsed {
+  width: 64px;
+}
+
+/* Brand: logo mark plus name, with the toggle at the right. Collapsed, the toggle stacks under the mark. */
+.frame-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 4px 8px 16px;
+}
+
+.frame-brand-mark {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.frame-brand-mark svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.frame-brand-text {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-h);
+  white-space: nowrap;
+}
+
+.frame-toggle {
+  margin-left: auto;
+  font-size: 16px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--social-bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.frame-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.frame-sidenav.is-collapsed .frame-brand {
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 0 16px;
+}
+
+.frame-sidenav.is-collapsed .frame-brand-text {
+  display: none;
+}
+
+.frame-sidenav.is-collapsed .frame-toggle {
+  margin-left: 0;
+}
+
+.frame-sidenav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.frame-sidenav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.frame-sidenav a svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.frame-sidenav-label {
+  font-size: 15px;
+}
+
+.frame-sidenav a:hover {
+  background: var(--social-bg);
+  color: var(--text-h);
+}
+
+.frame-sidenav a.active {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.frame-sidenav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Collapsed: hide the labels and centre each icon in the rail. */
+.frame-sidenav.is-collapsed .frame-sidenav-label {
+  display: none;
+}
+
+.frame-sidenav.is-collapsed a {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-sidenav,
+  .frame-sidenav a {
+    transition: none;
+  }
+}
