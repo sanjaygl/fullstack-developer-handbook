@@ -1,6 +1,6 @@
 # .NET & ASP.NET Core Interview Knowledge Base
 
-A practical, blog-style knowledge base for C#, modern .NET, ASP.NET Core, Web API, data access, architecture, and backend engineering interviews. The material is organized by topic and experience level, with explanations, C# examples, production scenarios, and follow-up questions.
+A practical, blog-style knowledge base for C#, modern .NET, ASP.NET Core, Web API, data access, architecture, and backend engineering interviews. The material is organized by topic and experience level, with explanations, C-sharp examples, production scenarios, and follow-up questions.
 
 Use the learning paths below to move from fundamentals to senior-level design discussions. Focused articles are the canonical references; older overlapping collections are retained as archives or cross-reference pages until their unique material has been fully reviewed.
 
